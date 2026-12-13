@@ -1,168 +1,62 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sudhanshu Singh · Finance and data projects</title>
-<meta name="description" content="Two working systems for Indian equity markets: an overnight filings-research agent and a tax-aware strategy research lab.">
-<style>
-  :root { --ink:#14161a; --muted:#5b6170; --rule:#e3e5ea; --panel:#f6f7f9; --navy:#0a1630; --gold:#b48d1e; --green:#1b7f3b; --red:#b3261e; }
-  * { box-sizing:border-box; }
-  body { margin:0; font:16px/1.6 -apple-system, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:#fff; }
-  a { color:var(--navy); }
-  .wrap { max-width:1040px; margin:0 auto; padding:0 24px; }
-  header { background:var(--navy); color:#fff; padding:64px 0 56px; }
-  header h1 { font:600 40px/1.15 Georgia, "Times New Roman", serif; margin:0 0 12px; letter-spacing:-.01em; }
-  header p { margin:0; max-width:720px; color:#d7dbe6; font-size:18px; }
-  header .tag { color:var(--gold); font-size:12px; letter-spacing:.18em; text-transform:uppercase; margin-bottom:14px; font-weight:600; }
-  nav.jump { margin-top:28px; display:flex; gap:12px; flex-wrap:wrap; }
-  nav.jump a { color:#fff; text-decoration:none; border:1px solid #3a4766; padding:8px 14px; border-radius:6px; font-size:14px; }
-  nav.jump a:hover { border-color:var(--gold); }
-  section.project { padding:56px 0; border-bottom:1px solid var(--rule); }
-  .kicker { color:var(--gold); font-size:12px; letter-spacing:.16em; text-transform:uppercase; font-weight:700; }
-  h2 { font:600 32px/1.2 Georgia, "Times New Roman", serif; margin:6px 0 10px; }
-  .lede { font-size:18px; color:#2b2f38; max-width:780px; margin:0 0 28px; }
-  .grid { display:grid; grid-template-columns: 1.15fr .85fr; gap:36px; align-items:start; }
-  @media (max-width: 860px) { .grid { grid-template-columns:1fr; } header h1 { font-size:32px; } }
-  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:0 0 24px; }
-  @media (max-width: 560px) { .stats { grid-template-columns:1fr 1fr; } }
-  .stat { background:var(--panel); border-radius:8px; padding:14px 16px; }
-  .stat b { display:block; font:600 24px/1.2 Georgia, serif; color:var(--navy); }
-  .stat span { font-size:13px; color:var(--muted); line-height:1.4; display:block; margin-top:4px; }
-  h3 { font-size:15px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:26px 0 8px; }
-  ul { padding-left:20px; margin:0; } li { margin:6px 0; }
-  table { border-collapse:collapse; width:100%; font-size:14px; }
-  td, th { text-align:left; padding:8px 10px; border-bottom:1px solid var(--rule); vertical-align:top; }
-  th { color:var(--muted); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
-  .pass { color:var(--green); font-weight:700; } .fail { color:var(--red); font-weight:700; }
-  .shot { border:1px solid var(--rule); border-radius:10px; overflow:hidden; box-shadow:0 6px 24px rgba(10,22,48,.08); }
-  .shot img { display:block; width:100%; height:auto; }
-  .caption { font-size:13px; color:var(--muted); margin-top:8px; }
-  .links { display:flex; flex-wrap:wrap; gap:10px; margin-top:24px; }
-  .btn { display:inline-block; padding:10px 16px; border-radius:6px; text-decoration:none; font-size:14px; font-weight:600; border:1px solid var(--navy); }
-  .btn.primary { background:var(--navy); color:#fff; } .btn.ghost { color:var(--navy); background:#fff; }
-  .chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:6px; }
-  .chip { font-size:12.5px; background:#eef1f7; color:#26324d; padding:4px 10px; border-radius:999px; }
-  .note { background:#fbf7ea; border-left:3px solid var(--gold); padding:14px 16px; font-size:14px; color:#3b3524; border-radius:0 6px 6px 0; }
-  footer { padding:40px 0 60px; color:var(--muted); font-size:13.5px; }
-</style>
+<title>Sudhanshu Singh · Finance project portfolio</title>
+<meta name="description" content="Valuation models, research tools and data systems by Sudhanshu Singh, PGDM (Finance), FORE School of Management.">
+<meta property="og:title" content="Sudhanshu Singh · Finance project portfolio">
+<meta property="og:description" content="Valuation models, research tools and data systems by Sudhanshu Singh, PGDM (Finance), FORE School of Management.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://sudhanshu4029-commits.github.io/">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/style.css">
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <div class="tag">Portfolio · Indian equity markets</div>
-    <h1>Sudhanshu Singh</h1>
-    <p>Two working systems I designed, built and run every week: an overnight research agent that turns thousands of
-    exchange filings into a verified morning brief, and a research lab that tests investment strategies after costs
-    and Indian capital-gains tax. The common thread: <strong>code owns every number, AI only does narrow, checkable jobs,
-    and every claim has to survive a test.</strong></p>
-    <nav class="jump"><a href="#desk">The 7 AM Desk</a><a href="#gt">The Golden Thread</a></nav>
-  </div>
-</header>
-
+<header class="top"><div class="wrap">
+<a class="brand" href="./">Sudhanshu Singh</a>
+<nav><a href="./#projects">Projects</a><a href="./#contact">Contact</a></nav>
+</div></header>
 <main>
-<section class="project" id="desk">
-  <div class="wrap">
-    <div class="kicker">Project 1 · Equity research automation · live since 27 Nov 2026</div>
-    <h2>The 7 AM Desk</h2>
-    <p class="lede">An overnight agent that reads every BSE and NSE filing from NSE 500 companies, keeps the material
-    ones, verifies each with a word-for-word quote, scores materiality, measures the price reaction in σ, and delivers
-    a brief by email and Telegram before 7 AM IST.</p>
-    <div class="grid">
-      <div>
-        <div class="stats">
-          <div class="stat"><b>803 → 1</b><span>filings read to material events, on a typical night</span></div>
-          <div class="stat"><b>100%</b><span>event-type accuracy in a blind test (94/94)</span></div>
-          <div class="stat"><b>2.0%</b><span>material filings wrongly dropped (4/200)</span></div>
-          <div class="stat"><b>~2,600</b><span>events in the event study behind the scoring weights</span></div>
-          <div class="stat"><b>5.9×</b><span>results filings move a stock &gt;2σ 5.9× as often as an ordinary day</span></div>
-          <div class="stat"><b>~390</b><span>automated tests; unattended daily runs on a laptop</span></div>
-        </div>
-        <h3>What I did</h3>
-        <ul>
-          <li>Designed a <strong>materiality score</strong> (type × size × novelty × certainty) and set its weights from my own event study with a market model, not from opinion.</li>
-          <li>Built a <strong>grounding gate</strong>: every number in the brief must exist in that morning's JSON facts file, or the AI's sentences are withheld.</li>
-          <li>Ran a <strong>blind evaluation</strong> against hand labels and reported the misses openly (number extraction is at 85.9% against a 95% target).</li>
-          <li>Made it <strong>point-in-time safe</strong>, so a missed morning is rebuilt exactly as it would have been, and made it fail safe: problems alert the owner, never the readers.</li>
-        </ul>
-        <h3>Skills</h3>
-        <div class="chips"><span class="chip">Python</span><span class="chip">DuckDB / SQL</span><span class="chip">Event studies</span><span class="chip">Abnormal returns</span><span class="chip">LLM guardrails</span><span class="chip">Evaluation design</span><span class="chip">Data pipelines</span><span class="chip">Automation</span></div>
-        <div class="links">
-          <a class="btn primary" href="samples/desk/brief.html">Read a real brief</a>
-          <a class="btn ghost" href="samples/desk/weekly.html">The weekly with charts</a>
-          <a class="btn ghost" href="docs/The_7_AM_Desk_Explained.pdf">8-page explainer (PDF)</a>
-          <span class="caption" style="align-self:center">Code private · walk-through on request</span>
-        </div>
-      </div>
-      <div>
-        <div class="shot"><a href="samples/desk/brief.html"><img src="img/desk_brief.png" alt="A morning brief from The 7 AM Desk"></a></div>
-        <div class="caption">A morning brief: material filings first, each with its quote, its reaction in σ and its history.</div>
-        <div class="shot" style="margin-top:20px"><img src="img/desk_week.png" alt="Weekly chart: the day we covered it, and the week"></div>
-        <div class="caption">From the Saturday weekly: each material stock's move on its brief day and over the week.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="project" id="gt">
-  <div class="wrap">
-    <div class="kicker">Project 2 · Markets and strategy research · Dec 2026</div>
-    <h2>The Golden Thread</h2>
-    <p class="lede">A weekly market-intelligence brief plus a strategy research lab. It labels the market type with a
-    six-point checklist, explains the week with code-computed numbers, and tests strategies by market type
-    <strong>after costs and Indian capital-gains tax</strong>, against the Nifty 500 and cash.</p>
-    <div class="grid">
-      <div>
-        <div class="stats">
-          <div class="stat"><b>15+</b><span>strategies tested, Oct 2020 – Dec 2026, after tax</span></div>
-          <div class="stat"><b>828</b><span>robustness re-runs of the lead strategy</span></div>
-          <div class="stat"><b>22.9%</b><span>its median yearly return after tax, vs 15.8% for the Nifty 500</span></div>
-          <div class="stat"><b>4</b><span>ideas rejected by their own tests, and kept on record</span></div>
-          <div class="stat"><b>1</b><span>LLM call a week, behind a numeric checker</span></div>
-          <div class="stat"><b>~870</b><span>automated tests</span></div>
-        </div>
-        <h3>What the lab found</h3>
-        <table>
-          <tr><th>Idea</th><th>Verdict</th></tr>
-          <tr><td>Switch exposure by the market-type label</td><td class="fail">Fail</td></tr>
-          <tr><td>Step out of the market on a bad 1-year outlook</td><td class="fail">Fail, every version</td></tr>
-          <tr><td>Quality-momentum satellite, 5 stocks</td><td class="pass">Robust over 828 runs</td></tr>
-          <tr><td>Drop "lottery" stocks with recent daily spikes</td><td class="pass">Pass, both halves</td></tr>
-          <tr><td>Early-leaders multibagger screen</td><td class="fail">Fail vs a random control</td></tr>
-        </table>
-        <h3>How I worked</h3>
-        <ul>
-          <li>Rules fixed <strong>before</strong> results are seen; every change is versioned in a decision log.</li>
-          <li>Tax modelled per lot (FIFO, short- and long-term rates, yearly exemption), plus brokerage, DP charges and slippage.</li>
-          <li>Out-of-sample 2024+ check and a concentration test (no strategy that lives on its top five trades).</li>
-        </ul>
-        <h3>Skills</h3>
-        <div class="chips"><span class="chip">Backtesting</span><span class="chip">Regime analysis</span><span class="chip">Tax-aware returns</span><span class="chip">Robustness testing</span><span class="chip">Data visualisation</span><span class="chip">Python / pandas</span><span class="chip">Research writing</span></div>
-        <div class="links">
-          <a class="btn primary" href="samples/gt/brief.html">Read a Saturday brief</a>
-          <a class="btn ghost" href="img/gt_charts.png">Chart gallery</a>
-          <span class="caption" style="align-self:center">Code private · walk-through on request</span>
-        </div>
-      </div>
-      <div>
-        <div class="shot"><a href="samples/gt/brief.html"><img src="img/gt_brief.png" alt="The Golden Thread Saturday brief"></a></div>
-        <div class="caption">The Saturday brief: the market checklist, the week at a glance, then one chart and a few lines per market.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="project" style="border-bottom:0">
-  <div class="wrap">
-    <div class="note"><strong>Research and education only.</strong> Neither project gives investment advice, and nothing
-    here is a recommendation to buy, sell or hold any security. I am not a SEBI-registered research analyst or adviser.
-    Backtests are hypothetical, after modelled costs and tax, and past results do not predict future returns. Samples
-    are past outputs built from public exchange and market data. The source code is private and available on request
-    for interviews.</div>
-  </div>
-</section>
+<section class="hero home"><div class="wrap">
+<p class="kicker">Finance · valuation · research systems</p>
+<h1>Sudhanshu Singh</h1>
+<p class="lede">PGDM (Finance) at FORE School of Management, New Delhi, graduating 2027. Previously two years and eight months as a Programmer Analyst at Cognizant, and an investment banking summer internship at Polymath Advisors (Mar–Jul 2026). Passed Level I of the CFA Program; NISM-certified Research Analyst.</p>
+<p class="lede2">I build things to learn how markets and businesses really work: valuation models, research tools and data systems. Five projects, newest first.</p>
+</div></section>
+<div class="wrap" id="projects"><div class="cards"><a class="card" href="golden-thread/">
+<p class="kicker">Dec 2026 · Quant investing research system · Python</p>
+<h3>The Golden Thread</h3>
+<p>A personal, evidence-tested investing system for Indian equities: every result is measured after Indian costs and capital-gains tax, and ideas that fail their test are switched off.</p>
+<p class="cardstat"><b>57</b> market series in one facts store</p>
+<p class="status">Live since 12 Dec 2026 · code private</p></a><a class="card" href="7am-desk/">
+<p class="kicker">Nov 2026 · AI research agent · Indian equity filings</p>
+<h3>The 7 AM Desk</h3>
+<p>An overnight AI research agent that reads every BSE and NSE filing from NSE 500 companies, verifies each event against the source, sizes it against the company and delivers a two-minute brief before the market opens.</p>
+<p class="cardstat"><b>900–2,000</b> filings read each morning</p>
+<p class="status">Live since 27 Nov 2026 · code private</p></a><a class="card" href="f1/">
+<p class="kicker">Aug 2026 · Power BI dashboard · data modelling</p>
+<h3>Formula 1, 1950–2024</h3>
+<p>A seven-page interactive Power BI report on 75 seasons of Formula 1: raw relational data to a clean model, DAX measures, dashboards, AI-assisted exploration and 20 written findings.</p>
+<p class="cardstat"><b>75</b> seasons of data</p>
+<p class="status">Completed · PGDM coursework</p></a><a class="card" href="indian-it/">
+<p class="kicker">Feb 2026 · Sector valuation · DCF and trading comps</p>
+<h3>Indian IT Services</h3>
+<p>Five Indian IT services companies (Wipro, Infosys, HCLTech, Cyient and Coforge) valued on one consistent FCFF DCF template with company-specific WACCs, cross-checked with trading comparables.</p>
+<p class="cardstat"><b>5</b> companies on one template</p>
+<p class="status">Completed · prices as of 22 Feb 2026</p></a><a class="card" href="dabur/">
+<p class="kicker">Jan 2026 · Equity valuation · three-statement model</p>
+<h3>Dabur India</h3>
+<p>An integrated three-statement model, DCF on two terminal methods, five-peer comps and Base, Bull and Bear scenarios for a large Indian FMCG company, built alone from Bloomberg financials.</p>
+<p class="cardstat"><b>FY23A–FY30E</b> integrated model</p>
+<p class="status">Completed · valuation date 21 Jan 2026</p></a></div>
+<section id="contact" class="contact"><h2>Contact</h2>
+<p><a href="mailto:sudhanshu4029@gmail.com">sudhanshu4029@gmail.com</a> · <a href="tel:+918237936439">+91 82379 36439</a> · <a href="https://www.linkedin.com/in/singh-sudhanshu">linkedin.com/in/singh-sudhanshu</a></p>
+<p class="small">Two of these projects are private systems; I am happy to walk through them in an interview.</p></section></div>
 </main>
-
-<footer><div class="wrap">Code is private; a walk-through is available on request · Built with Python, DuckDB and Claude Code as an AI pair-programmer · © 2026 Sudhanshu Singh</div></footer>
+<footer class="foot"><div class="wrap">
+<p>Sudhanshu Singh · <a href="mailto:sudhanshu4029@gmail.com">sudhanshu4029@gmail.com</a> · <a href="https://www.linkedin.com/in/singh-sudhanshu">LinkedIn</a></p>
+<p class="small">Projects shown are educational and personal study. Nothing on this site is investment advice. <a href="./disclaimer/">Full disclaimer</a>.</p>
+</div></footer>
 </body>
 </html>
