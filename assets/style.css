@@ -6,8 +6,8 @@
   color-scheme:dark;
 }
 :root[data-theme="light"]{
-  --bg:#F4F1EA;--panel:#FBF9F4;--panel2:#EFEBE1;--rule:#D9D3C5;--text:#16201B;--muted:#596058;
-  --green:#1F5C45;--green-ink:#1F5C45;--brass:#8C6A35;--ox:#8E2B2B;--guil:#1F5C45;
+  --bg:#FFFFFF;--panel:#FFFFFF;--panel2:#F5F6F4;--rule:#E3E5E1;--text:#121815;--muted:#5C635E;
+  --green:#1F6B4E;--green-ink:#1F6B4E;--brass:#9A7433;--ox:#A3372F;--guil:#1F6B4E;
   --shadow:none;color-scheme:light;
 }
 *{box-sizing:border-box;min-width:0}
@@ -231,3 +231,30 @@ dialog.jump::backdrop{background:rgba(5,8,6,.55);backdrop-filter:blur(2px)}
   .top,.foot,.next,.jump,.iconbtn,.guil{display:none!important}.print-only{display:block}
   .body section>h2{position:static}
 }
+
+/* ---------------- motion layer */
+.bgcanvas{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;
+ -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(50% - 640px),rgba(0,0,0,.3) calc(50% - 480px),rgba(0,0,0,.3) calc(50% + 480px),#000 calc(50% + 640px),#000 100%);
+ mask-image:linear-gradient(90deg,#000 0,#000 calc(50% - 640px),rgba(0,0,0,.3) calc(50% - 480px),rgba(0,0,0,.3) calc(50% + 480px),#000 calc(50% + 640px),#000 100%)}
+body{background:var(--bg)}
+.top{background:color-mix(in srgb,var(--bg) 78%,transparent)}
+.panel,.factsheet,.exhibit,.flow,.disclosure{background:color-mix(in srgb,var(--panel) 90%,transparent)!important;backdrop-filter:blur(8px)}
+.hero h1,.hero .lede,.cred,.eyebrow,.cs h1,.lede,.kicker,.crumbs,.body p,.body li,.body h2,.index .t,.index .d,.index .k,.sechead,.meta,.proof,.next,.foot p{text-shadow:0 0 14px var(--bg),0 0 4px var(--bg),0 0 1px var(--bg)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.index li.rv:nth-child(2){transition-delay:.06s}.index li.rv:nth-child(3){transition-delay:.12s}.index li.rv:nth-child(4){transition-delay:.18s}
+.index li.rv:nth-child(5){transition-delay:.24s}.index li.rv:nth-child(6){transition-delay:.3s}
+.chart rect.bar{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.in .chart rect.bar{transform:none}
+.in .chart rect.bar:nth-of-type(1){transition-delay:0.03s}.in .chart rect.bar:nth-of-type(2){transition-delay:0.06s}.in .chart rect.bar:nth-of-type(3){transition-delay:0.09s}.in .chart rect.bar:nth-of-type(4){transition-delay:0.12s}.in .chart rect.bar:nth-of-type(5){transition-delay:0.15s}.in .chart rect.bar:nth-of-type(6){transition-delay:0.18s}.in .chart rect.bar:nth-of-type(7){transition-delay:0.21s}.in .chart rect.bar:nth-of-type(8){transition-delay:0.24s}.in .chart rect.bar:nth-of-type(9){transition-delay:0.27s}.in .chart rect.bar:nth-of-type(10){transition-delay:0.30s}.in .chart rect.bar:nth-of-type(11){transition-delay:0.33s}.in .chart rect.bar:nth-of-type(12){transition-delay:0.36s}.in .chart rect.bar:nth-of-type(13){transition-delay:0.39s}.in .chart rect.bar:nth-of-type(14){transition-delay:0.42s}.in .chart rect.bar:nth-of-type(15){transition-delay:0.45s}.in .chart rect.bar:nth-of-type(16){transition-delay:0.48s}.in .chart rect.bar:nth-of-type(17){transition-delay:0.51s}.in .chart rect.bar:nth-of-type(18){transition-delay:0.54s}.in .chart rect.bar:nth-of-type(19){transition-delay:0.57s}.in .chart rect.bar:nth-of-type(20){transition-delay:0.60s}.in .chart rect.bar:nth-of-type(21){transition-delay:0.63s}.in .chart rect.bar:nth-of-type(22){transition-delay:0.66s}.in .chart rect.bar:nth-of-type(23){transition-delay:0.69s}.in .chart rect.bar:nth-of-type(24){transition-delay:0.72s}
+.spot{position:relative;isolation:isolate}
+.spot::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+ background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--green) 12%,transparent),transparent 60%)}
+.spot:hover::after{opacity:1}
+.ticker{overflow:hidden;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(6px);margin:0 0 6px}
+.ticker .tt{display:flex;gap:46px;width:max-content;padding:11px 0;animation:tick 48s linear infinite;font:500 13px "IBM Plex Mono",monospace;color:var(--muted)}
+.ticker b{color:var(--text);font-weight:500}.ticker i{font-style:normal;color:var(--green-ink)}.ticker em{font-style:normal;color:var(--ox)}
+.ticker:hover .tt{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.chart rect.bar{transform:none}.ticker .tt{animation:none}}
+@media print{.bgcanvas{display:none}}
